@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resumo Pós-Aula — Richter — CZK English</title>
+
+  <style>
+    :root{
+      --page-bg: #f4f7fa;
+      --card-bg: #fff;
+      --accent: #2f86e6;
+      --accent-dark: #1f6fd1;
+      --green: #36b37e;
+      --muted: #6b7280;
+      --border: #e6eef8;
+      --box-radius: 12px;
+      --card-width: 720px;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      padding:0;
+      background:var(--page-bg);
+      font-family:Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding:48px 20px;
+    }
+
+    .card{
+      width:100%;
+      max-width:var(--card-width);
+      background:var(--card-bg);
+      border-radius:18px;
+      padding:28px;
+      box-shadow:0 6px 22px rgba(33,47,60,0.06);
+      border:1px solid rgba(15,33,64,0.03);
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+      margin-bottom:8px;
+    }
+
+    .badge{
+      background:linear-gradient(180deg,#fff,#f2fbff);
+      border:1px solid var(--border);
+      padding:8px 12px;
+      border-radius:999px;
+      color:var(--accent);
+      font-weight:700;
+      font-size:0.85rem;
+    }
+
+    h1{
+      margin:0;
+      font-size:1.3rem;
+      color:#0f1724;
+    }
+
+    .meta{
+      color:var(--muted);
+      font-size:0.92rem;
+      margin-top:6px;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:10px;
+      border:none;
+      background:var(--accent);
+      color:#fff;
+      text-decoration:none;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow:0 6px 14px rgba(47,134,230,0.12);
+    }
+
+    .btn.secondary{
+      background:#fff;
+      color:var(--accent);
+      border:1px solid var(--border);
+      box-shadow:none;
+    }
+
+    main{margin-top:18px;}
+    section{margin-top:18px;}
+
+    .panel{
+      background:#fbfdff;
+      border-radius:12px;
+      padding:16px;
+      border:1px solid var(--border);
+    }
+
+    .outline-card{
+      border-radius:10px;
+      border:1px solid var(--border);
+      padding:16px;
+      background:#fff;
+    }
+
+    .vocab-grid{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+
+    .vocab{
+      flex:1;
+      min-width:220px;
+      border-radius:10px;
+      padding:14px;
+      border:2px solid #dfeefe;
+      background:#fff;
+    }
+
+    .vocab.green{
+      border-color:#c9f3dc;
+      background:#f5fff6;
+    }
+
+    .vocab h3{
+      margin:0;
+      font-size:1rem;
+      color:#154360;
+    }
+
+    .vocab p{
+      margin:8px 0 0 0;
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+
+    .media-row{
+      display:flex;
+      gap:14px;
+      margin-top:12px;
+      flex-wrap:wrap;
+    }
+
+    .media-btn{
+      background:#fff;
+      border:1px solid var(--border);
+      padding:12px 16px;
+      border-radius:10px;
+      font-weight:700;
+      color:var(--accent);
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      min-width:200px;
+      justify-content:center;
+    }
+
+    .homework{
+      background:#f3fff6;
+      border:1px solid #d7f5df;
+      border-radius:10px;
+      padding:14px;
+      margin-top:10px;
+    }
+
+    .speaking{
+      margin-top:18px;
+      padding:16px;
+      border-radius:12px;
+      background:linear-gradient(180deg,#ffffff,#fbfdff);
+      border:1px solid var(--border);
+      max-width:640px;
+    }
+
+    .speaking h2{
+      margin:0 0 10px 0;
+      font-size:1.05rem;
+      color:#0f1724;
+    }
+
+    .talk-table{
+      width:100%;
+      border-collapse:collapse;
+      border-radius:10px;
+      overflow:hidden;
+      background:#fff;
+      border:1px solid #e1e9f5;
+      font-size:0.9rem;
+    }
+
+    .talk-table th,
+    .talk-table td{
+      padding:8px 10px;
+      text-align:left;
+    }
+
+    .talk-table th{
+      background:#eef4ff;
+      color:#1b3556;
+      font-weight:700;
+      border-bottom:1px solid #dde6fa;
+    }
+
+    .row-teacher{ background:#e7f2ff; }
+    .row-student{ background:#e8f7ef; }
+
+    .talk-label{ font-weight:700; }
+    .talk-percent{ font-weight:700; color:#0f1724; }
+    .talk-time{ color:var(--muted); }
+
+    footer{
+      margin-top:20px;
+      color:var(--muted);
+      font-size:0.9rem;
+      text-align:center;
+    }
+
+    @media (max-width:720px){
+      .card{padding:18px;border-radius:14px;}
+      .vocab-grid{flex-direction:column;}
+      .media-row{flex-direction:column;}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <article class="card" role="main">
+      <header>
+        <div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span class="badge">PÓS-AULA</span>
+            <h1>Possessivos, Nacionalidades &amp; Compreensão Auditiva</h1>
+          </div>
+          <div class="meta" style="margin-top:8px;">
+            <strong>Professor:</strong> César &nbsp;•&nbsp;
+            <strong>Aluno:</strong> Richter &nbsp;•&nbsp;
+            <strong>Data:</strong> 15/05/2026
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn" href="#" onclick="window.print();return false;">Imprimir / Salvar PDF</a>
+        </div>
+      </header>
+
+      <main>
+        <section class="panel">
+          <p style="margin:0;font-weight:600;color:#08325a;">
+            Aula focada em três pilares: revisão do caso genitivo ('s), prática de nacionalidades e países, e exercício de compreensão auditiva com seis conversas curtas em inglês.
+          </p>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">📘 Resumo da Aula</h2>
+          <div class="outline-card">
+            <p style="margin:0 0 10px 0;">
+              A aula começou com uma revisão dos exercícios da área do aluno, focando no <strong>caso genitivo ('s)</strong> — a estrutura usada em inglês para indicar posse. O professor identificou alguns erros de desatenção de Richter e aproveitou para reforçar a lógica central: <em>o 's vai sempre no possuidor, nunca no objeto possuído</em>. Exemplo: <em>Matheus's car</em> (o carro do Matheus), não "car's Matheus".
+            </p>
+            <p style="margin:0 0 10px 0;">
+              Um ponto importante revisado foi a regra para <strong>plurais com 's</strong>: quando o possuidor já termina em <em>-s</em> (como em "neighbors"), usa-se apenas o apóstrofo sem o <em>s</em> adicional: <em>my neighbors' last name</em>. O professor também reforçou que o caso genitivo funciona com nomes próprios (<em>Frank's roommate</em>), substantivos comuns (<em>my friend's phone</em>) e pronomes possessivos (<em>my, your, his, her, our, their</em>).
+            </p>
+            <p style="margin:0 0 10px 0;">
+              Em seguida, a aula avançou para o tema de <strong>países e nacionalidades</strong>. Richter praticou a leitura e pronúncia de diversas nacionalidades, com atenção especial ao som <em>-ese</em> (Chinese, Japanese) e à pronúncia americana de palavras com <em>x</em> entre vogais, como em <em>México → Mexico</em> (onde o x vira um som de "r" ou "x" suave). Também foram abordadas as abreviações <em>UK</em> (United Kingdom) e <em>US</em> (United States) e a diferença entre <em>British</em> e <em>American</em>.
+            </p>
+            <p style="margin:0 0 10px 0;">
+              Um ponto cultural interessante foi a distinção entre os títulos de tratamento em inglês: <strong>Mr.</strong> (homem), <strong>Mrs.</strong> (mulher casada), <strong>Miss</strong> (mulher solteira) e <strong>Ms.</strong> (neutro — não indica estado civil). O professor explicou que, ao contrário do Brasil, esses títulos ainda são muito usados no inglês do dia a dia.
+            </p>
+            <p style="margin:0 0 10px 0;">
+              A última parte da aula foi dedicada a um <strong>exercício de compreensão auditiva</strong> com seis conversas curtas em inglês. Em cada trecho, Richter precisou identificar informações específicas como nome, nacionalidade, ocupação e endereço dos personagens. O professor orientou Richter a ler o que o exercício pedia <em>antes</em> de ouvir o áudio, para já saber o que buscar durante a escuta.
+            </p>
+            <p style="margin:0;">
+              A aula encerrou com uma revisão rápida dos pronomes e adjetivos possessivos (<em>my, your, his, her, our, their</em>) e com mais exercícios de uso do genitivo em contexto. O professor destacou que a consistência nos exercícios da área do aluno durante a semana é fundamental para o progresso.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">💬 Frases usadas em aula</h2>
+          <div class="outline-card">
+            <ul style="margin:0;padding-left:18px;font-size:0.95rem;line-height:1.9;">
+              <li>Hannah's friend — a amiga da Hannah.</li>
+              <li>César's house — a casa do César.</li>
+              <li>Matheus's car — o carro do Matheus.</li>
+              <li>My neighbor's last name — o sobrenome do meu vizinho.</li>
+              <li>My neighbors' last name — o sobrenome dos meus vizinhos.</li>
+              <li>Frank's roommate — o colega de quarto do Frank.</li>
+              <li>My friend's phone — o celular do meu amigo.</li>
+              <li>Where are Sylvia's classmates from? — De onde são as colegas de Sylvia?</li>
+              <li>Are you from the US? — Você é dos Estados Unidos?</li>
+              <li>No, I'm not. I'm from Canada. — Não. Eu sou do Canadá.</li>
+              <li>He is also a writer and a singer. — Ele também é escritor e cantor.</li>
+              <li>That's right. — É isso mesmo. / Exatamente.</li>
+              <li>Mr. Green is her teacher. — O Sr. Green é o professor dela.</li>
+              <li>Ms. Kramer is his neighbor. — A Sra. Kramer é a vizinha dele.</li>
+              <li>Are your colleagues from Canada? — Seus colegas são do Canadá?</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">⭐ Key Vocabulary</h2>
+          <div class="vocab-grid">
+            <div class="vocab">
+              <h3>Possessive 's (Genitivo)</h3>
+              <p style="margin-top:8px;font-size:0.92rem;color:var(--muted);">
+                <em>(pt) indica posse — "de alguém"</em><br>
+                <small>Matheus's car = o carro do Matheus.<br>My neighbors' house = a casa dos meus vizinhos.</small>
+              </p>
+            </div>
+            <div class="vocab green">
+              <h3>Titles: Mr. / Mrs. / Miss / Ms.</h3>
+              <p style="margin-top:8px;font-size:0.92rem;color:var(--muted);">
+                <em>(pt) títulos de tratamento em inglês</em><br>
+                <small>Mr. = homem &nbsp;|&nbsp; Mrs. = mulher casada<br>Miss = mulher solteira &nbsp;|&nbsp; Ms. = neutro</small>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">📚 Vocabulário completo da aula</h2>
+          <div class="outline-card">
+
+            <h3 style="margin-top:0;">Países e Nacionalidades</h3>
+            <ul style="font-size:0.94rem;line-height:1.9;margin:0 0 12px 0;padding-left:18px;">
+              <li><strong>Brazil / Brazilian</strong> – Brasil / Brasileiro(a)</li>
+              <li><strong>Canada / Canadian</strong> – Canadá / Canadense</li>
+              <li><strong>China / Chinese</strong> – China / Chinês, Chinesa</li>
+              <li><strong>Japan / Japanese</strong> – Japão / Japonês, Japonesa</li>
+              <li><strong>Mexico / Mexican</strong> – México / Mexicano(a)</li>
+              <li><strong>UK / British</strong> – Reino Unido / Britânico(a)</li>
+              <li><strong>US / American</strong> – Estados Unidos / Americano(a)</li>
+              <li><strong>South Korea / South Korean</strong> – Coreia do Sul / Sul-coreano(a)</li>
+              <li><strong>North Korea / North Korean</strong> – Coreia do Norte / Norte-coreano(a)</li>
+              <li><strong>Trinidad / Trinidadian</strong> – Trinidad / Trinitário(a)</li>
+            </ul>
+
+            <h3>Pronomes e Adjetivos Possessivos</h3>
+            <ul style="font-size:0.94rem;line-height:1.9;margin:0 0 12px 0;padding-left:18px;">
+              <li><strong>my</strong> – meu, minha</li>
+              <li><strong>your</strong> – seu, sua (de você)</li>
+              <li><strong>his</strong> – dele</li>
+              <li><strong>her</strong> – dela</li>
+              <li><strong>our</strong> – nosso, nossa</li>
+              <li><strong>their</strong> – deles, delas</li>
+            </ul>
+
+            <h3>Vocabulário geral da aula</h3>
+            <ul style="font-size:0.94rem;line-height:1.9;margin:0;padding-left:18px;">
+              <li><strong>roommate</strong> – colega de quarto</li>
+              <li><strong>classmate</strong> – colega de turma / sala</li>
+              <li><strong>colleague</strong> – colega de trabalho</li>
+              <li><strong>neighbor</strong> – vizinho(a)</li>
+              <li><strong>occupation</strong> – ocupação, profissão</li>
+              <li><strong>nationality</strong> – nacionalidade</li>
+              <li><strong>also</strong> – também (no meio ou fim de frase)</li>
+              <li><strong>that's right</strong> – é isso mesmo, exatamente</li>
+              <li><strong>that's not all</strong> – isso não é tudo</li>
+              <li><strong>from</strong> – de, procedente de (indica origem)</li>
+              <li><strong>information questions</strong> – perguntas com "wh-" que não se respondem com sim/não</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">🚨 Correções importantes</h2>
+          <div class="outline-card">
+            <p style="margin:0 0 12px 0;color:var(--muted);font-size:0.9rem;">Pontos de atenção identificados durante a aula:</p>
+
+            <p style="margin:0 0 6px 0;"><strong>1. Caso genitivo: 's no possuidor, não no objeto</strong></p>
+            <p style="margin:0 0 16px 0;font-size:0.94rem;">
+              ❌ <em>The car Matheus / car's Matheus</em><br>
+              ✅ <strong>Matheus's car</strong> — o 's sempre vai no nome de quem possui. O objeto (carro, casa, nome etc.) vem depois, sem apóstrofo.
+            </p>
+
+            <p style="margin:0 0 6px 0;"><strong>2. Plural com 's: apenas apóstrofo quando termina em -s</strong></p>
+            <p style="margin:0 0 16px 0;font-size:0.94rem;">
+              ❌ <em>My neighbors's last name</em><br>
+              ✅ <strong>My neighbors' last name</strong> — quando o possuidor já termina em <em>-s</em> (plural), usa-se só o apóstrofo, sem o <em>s</em> adicional.
+            </p>
+
+            <p style="margin:0 0 6px 0;"><strong>3. Pronúncia: "Chinese" e "Japanese"</strong></p>
+            <p style="margin:0 0 16px 0;font-size:0.94rem;">
+              ❌ <em>Chainize / Japanize</em><br>
+              ✅ <strong>Chinese</strong> /tʃaɪˈniːz/ e <strong>Japanese</strong> /ˌdʒæpəˈniːz/ — o som final é <em>-eez</em>, não <em>-ize</em>. Esse padrão de pronúncia se repete em várias outras nacionalidades.
+            </p>
+
+            <p style="margin:0 0 6px 0;"><strong>4. Confusão: "also" ≠ "but that's not all"</strong></p>
+            <p style="margin:0 0 16px 0;font-size:0.94rem;">
+              <strong>Also</strong> = também (acréscimo positivo): <em>He is also a writer.</em><br>
+              <strong>That's not all</strong> = isso não é tudo (indica que há mais informação por vir).<br>
+              As duas expressões têm sentido diferente — <em>also</em> substitui "too" no meio da frase; <em>that's not all</em> é uma frase completa de transição.
+            </p>
+
+            <p style="margin:0 0 6px 0;"><strong>5. Títulos de tratamento: Mrs. ≠ Miss ≠ Ms.</strong></p>
+            <p style="margin:0 0 0 0;font-size:0.94rem;">
+              ❌ Usar <em>Mrs.</em> para qualquer mulher<br>
+              ✅ <strong>Mrs.</strong> = mulher casada &nbsp;|&nbsp; <strong>Miss</strong> = mulher solteira &nbsp;|&nbsp; <strong>Ms.</strong> = neutro (não revela estado civil — o mais seguro quando não se sabe)<br>
+              O som de <em>Ms.</em> é <em>/mɪz/</em> — termina em Z, não em S.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">🎥 Transcrição &amp; Gravação</h2>
+          <div class="media-row">
+            <a class="media-btn" href="#" role="button">📄 Acessar transcrição</a>
+            <a
+              class="media-btn"
+              href="https://youtu.be/YG8MgvXDavA"
+              target="_blank"
+              rel="noopener noreferrer"
+              role="button"
+              style="background:linear-gradient(180deg,#1f6fd1,#2f86e6);color:#fff;border:none;min-width:260px;"
+            >
+              🎥 Assistir gravação (acesso privado)
+            </a>
+          </div>
+        </section>
+
+        <section class="speaking" aria-label="Distribuição de fala">
+          <h2>🗣️ Tempo de Fala (Talk Time)</h2>
+          <table class="talk-table">
+            <thead>
+              <tr>
+                <th>Quem falou</th>
+                <th>Porcentagem</th>
+                <th>Duração aproximada</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-teacher">
+                <td><span class="talk-label">César (Professor)</span></td>
+                <td><span class="talk-percent">60%</span></td>
+                <td class="talk-time">~36 minutos</td>
+              </tr>
+              <tr class="row-student">
+                <td><span class="talk-label">Richter</span></td>
+                <td><span class="talk-percent">40%</span></td>
+                <td class="talk-time">~24 minutos</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">📝 Homework</h2>
+          <div class="homework">
+            <p style="margin:0 0 8px 0;">
+              📌 <strong>Lição de casa (como combinado em aula):</strong>
+            </p>
+            <ul style="margin:0;padding-left:18px;font-size:0.94rem;color:var(--muted);">
+              <li>Leia o pós-aula de <strong>2 a 3 vezes na semana</strong> para fixar o vocabulário e as estruturas.</li>
+            </ul>
+          </div>
+
+          <div style="margin-top:14px;">
+            <a class="btn" href="https://wa.me" style="background:#25D366;border-radius:10px;box-shadow:none;">
+              💬 Falar comigo no WhatsApp
+            </a>
+          </div>
+        </section>
+
+      </main>
+
+      <footer>
+        <p style="margin:18px 0 0 0;color:var(--muted);font-size:0.9rem;">
+          © 2026 CZK English • Este conteúdo é exclusivo para fins educacionais. • Suporte: czkenglish@gmail.com
+        </p>
+      </footer>
+    </article>
+  </div>
+</body>
+</html>
